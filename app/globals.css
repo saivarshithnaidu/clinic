@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #ffffff;
+  --color-foreground: #1A202C;
+  --font-sans: var(--font-outfit);
+  --font-mono: monospace;
+
+  --color-medical-deep: #0A2540;
+  --color-soft-cyan: #4FD1C5;
+  --color-pure-white: #F9FAFB;
+  --color-soft-silver: #E2E8F0;
+  --color-premium-navy: #102A43;
+  --color-accent-glow: rgba(79, 209, 197, 0.15);
+  --color-glass-bg: rgba(255, 255, 255, 0.8);
+  --color-glass-border: rgba(0, 0, 0, 0.06);
+  --color-card-bg: #FFFFFF;
+  --color-dark-card: #F8FAFB;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  color: #1A202C;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.glass-dark {
+  background: rgba(10, 37, 64, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(79, 209, 197, 0.15);
+}
+
+.glow {
+  box-shadow: 0 0 40px rgba(79, 209, 197, 0.1), 0 0 80px rgba(79, 209, 197, 0.03);
+}
+
+.glow-sm {
+  box-shadow: 0 0 20px rgba(79, 209, 197, 0.08);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #4FD1C5 0%, #0A2540 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-light {
+  background: linear-gradient(135deg, #4FD1C5 0%, #0A2540 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cyan-glow {
+  box-shadow: 0 0 60px rgba(79, 209, 197, 0.1), 0 0 120px rgba(79, 209, 197, 0.03);
+}
+
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(79, 209, 197, 0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 30% 60%, rgba(10, 37, 64, 0.03) 0%, transparent 50%),
+              radial-gradient(ellipse 50% 30% at 70% 80%, rgba(79, 209, 197, 0.05) 0%, transparent 40%),
+              linear-gradient(180deg, #F8FAFB 0%, #FFFFFF 50%, #F0F4F8 100%);
+}
+
+.card-gradient {
+  background: #FFFFFF;
+}
+
+.section-gradient {
+  background: #F8FAFB;
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #F0F4F8 0%, #FFFFFF 50%, #F8FAFB 100%);
+}
+
+.doctor-gradient-1 {
+  background: linear-gradient(135deg, #E0F2F1, #B2DFDB);
+}
+.doctor-gradient-2 {
+  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+}
+.doctor-gradient-3 {
+  background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+}
+.doctor-gradient-4 {
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 6s ease-in-out 2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-frame {
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.1);
 }
